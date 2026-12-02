@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1A2B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="El Samán">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Remesas El Samán — Envía dinero con confianza</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
@@ -254,6 +262,20 @@
     .route-sel{flex-direction:column;gap:4px}
     .swap-btn{margin-top:0;align-self:center}
   }
+
+  /* ===== EQUIVALENTE EN USD (nuevo) ===== */
+  .usd-line{display:none;margin:10px 0 2px;padding:10px 12px;border-radius:9px;background:rgba(52,217,198,.08);border:1px dashed rgba(52,217,198,.35)}
+  .usd-line.show{display:block}
+  .usd-line .ul-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--cyan);font-weight:700}
+  .usd-line .ul-amount{font-family:'Manrope',sans-serif;font-size:22px;font-weight:800;color:#fff;margin-top:2px}
+  .usd-line .ul-ref{font-size:11.5px;color:#93A6B8;margin-top:2px}
+
+  /* ===== BOTÓN INSTALAR APP (nuevo) ===== */
+  .install-fab{position:fixed;left:18px;bottom:22px;z-index:90;display:none;align-items:center;gap:8px;padding:12px 18px;border-radius:30px;border:none;cursor:pointer;font-family:'Manrope',sans-serif;font-weight:700;font-size:13.5px;color:var(--navy);background:linear-gradient(135deg,var(--green),var(--cyan));box-shadow:0 14px 30px rgba(39,194,129,.4)}
+  .install-fab.show{display:inline-flex}
+  .ios-tip{position:fixed;left:18px;right:18px;bottom:84px;z-index:95;display:none;background:var(--navy);color:#fff;border:1px solid rgba(52,217,198,.4);border-radius:14px;padding:16px 18px;font-size:14px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+  .ios-tip.show{display:block}
+  .ios-tip button{background:none;border:none;color:var(--cyan);font-weight:700;cursor:pointer;margin-top:8px;padding:0;font-size:13px}
 </style>
 </head>
 <body>
@@ -353,6 +375,11 @@
         <div class="result-box" id="resultBox">
           <div class="result-label">Tu familia recibirá</div>
           <div class="result-amount"><span id="resultAmount">0</span><span class="currency" id="resultCurrency">VES</span></div>
+          <div class="usd-line" id="usdLine">
+            <div class="ul-label">Equivalente en dólares</div>
+            <div class="ul-amount">≈ US$ <span id="usdAmount">0,00</span></div>
+            <div class="ul-ref" id="usdRef"></div>
+          </div>
           <div class="result-meta">
             <div class="rmeta">Tasa aplicada: <span id="tasaUsada">—</span></div>
             <div class="rmeta">Tipo: <span id="tierSpan"></span></div>
@@ -371,7 +398,7 @@
           <div class="rp-row"><span class="rp-label">Umbral preferencial</span><span class="rp-val" id="previewUmbral">—</span></div>
         </div>
 
-        <a class="btn btn-primary" style="margin-top:18px" href="https://api.whatsapp.com/send?phone=573235569002&text=Hola,%20quiero%20confirmar%20mi%20envío" target="_blank">
+        <a class="btn btn-primary" style="margin-top:18px" href="https://api.whatsapp.com/send?phone=573225762090&text=Hola,%20quiero%20confirmar%20mi%20envío" target="_blank">
           Confirmar envío por WhatsApp
         </a>
         <small class="note">Tasas calculadas en tiempo real desde Binance P2P. La tasa final se confirma con tu asesor por WhatsApp antes de procesar.</small>
@@ -426,7 +453,7 @@
       <span class="kicker-sm">Política de tasas</span>
       <h2 style="margin-bottom:12px">Dos niveles, cero sorpresas</h2>
       <p>Aplicamos la tasa según el monto que envías. Las tasas cambian a diario según el mercado P2P — siempre te la confirmamos antes de procesar.</p>
-      <a class="btn btn-primary" href="https://api.whatsapp.com/send?phone=573235569002&text=Hola,%20quiero%20saber%20la%20tasa%20de%20hoy" target="_blank">Pedir la tasa de hoy</a>
+      <a class="btn btn-primary" href="https://api.whatsapp.com/send?phone=573225762090&text=Hola,%20quiero%20saber%20la%20tasa%20de%20hoy" target="_blank">Pedir la tasa de hoy</a>
     </div>
     <div>
       <div class="tier"><div><div class="tag">Tasa Regular</div><div class="range">Para montos menores al umbral por moneda</div></div><div class="badge">Apoyos puntuales</div></div>
@@ -499,7 +526,7 @@
 <div class="cta-wrap">
   <div class="cta-final">
     <div><h2>¿Listo para tu primer envío con tasa real y asesor humano?</h2><p>Habla ahora con un asesor por WhatsApp y resuelve cualquier duda antes de confirmar.</p></div>
-    <a class="btn btn-primary" href="https://api.whatsapp.com/send?phone=573235569002&text=Hola,%20quiero%20hacer%20un%20envío" target="_blank" style="white-space:nowrap;font-size:15px">Hablar por WhatsApp →</a>
+    <a class="btn btn-primary" href="https://api.whatsapp.com/send?phone=573225762090&text=Hola,%20quiero%20hacer%20un%20envío" target="_blank" style="white-space:nowrap;font-size:15px">Hablar por WhatsApp →</a>
   </div>
 </div>
 
@@ -514,7 +541,8 @@
       <div>
         <h5>Contacto</h5>
         <div class="fline">contactoremesaselsaman@gmail.com</div>
-        <div class="fline">WhatsApp +57 323 556 9002</div>
+        <div class="fline">WhatsApp +57 322 576 2090</div>
+        <div class="fline"><a href="https://www.instagram.com/remesaselsaman" target="_blank" rel="noopener">Instagram @remesaselsaman</a></div>
       </div>
       <div>
         <h5>Horario de atención</h5>
@@ -530,9 +558,13 @@
   </div>
 </footer>
 
+<!-- INSTALAR APP -->
+<button class="install-fab" id="installBtn" type="button">📲 Instalar app</button>
+<div class="ios-tip" id="iosTip">Para instalar: toca el botón <b>Compartir</b> (⬆️) de Safari y elige <b>«Agregar a pantalla de inicio»</b>.<br><button type="button" id="iosTipClose">Entendido</button></div>
+
 <!-- WHATSAPP FAB -->
-<a class="whatsapp-fab" href="https://api.whatsapp.com/send?phone=573235569002&text=Hola,%20quiero%20calcular%20mi%20envío" target="_blank" aria-label="WhatsApp">
-  <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M20.5 3.5C18.9 2 16.8 1 14.4 1 8.6 1 3.8 5.8 3.8 11.6c0 1.8.5 3.6 1.4 5.2L3 22l5.4-2c1.4.8 3 1.2 4.6 1.2 5.8 0 10.6-4.8 10.6-10.6 0-2.4-.9-4.6-2.6-6.1z" fill="#0B1A2B"/></svg>
+<a class="whatsapp-fab" href="https://api.whatsapp.com/send?phone=573225762090&text=Hola,%20quiero%20calcular%20mi%20envío" target="_blank" aria-label="WhatsApp">
+  <svg width="32" height="32" viewBox="0 0 24 24" fill="#0B1A2B" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
 </a>
 
 <script>
@@ -653,6 +685,7 @@ function calcular() {
   const errorBox = document.getElementById("errorBox");
   resultBox.classList.remove("show");
   errorBox.classList.remove("show");
+  document.getElementById("usdLine").classList.remove("show");
   if (!monto || monto <= 0) return;
   if (!apiRates) { document.getElementById("loadingBox").classList.add("show"); return; }
   document.getElementById("loadingBox").classList.remove("show");
@@ -679,6 +712,7 @@ function calcular() {
   } else {
     tierSpan.innerHTML = '<span class="tier-badge regular">📊 Regular</span>';
   }
+  actualizarUSD(d, montoDestino);
   resultBox.classList.add("show");
 }
 
@@ -758,8 +792,91 @@ document.getElementById("burgerBtn").addEventListener("click", () => document.ge
 document.getElementById("closeNav").addEventListener("click", () => document.getElementById("mobileNav").classList.remove("open"));
 document.querySelectorAll(".nav-lnk").forEach(a => a.addEventListener("click", () => document.getElementById("mobileNav").classList.remove("open")));
 
+// ====================== EQUIVALENTE EN DÓLARES ======================
+// Dólares que recibe la persona en Venezuela = bolívares recibidos ÷ (bolívares por 1 USD).
+// Los bolívares por USD se derivan de TUS mismas tasas (VES → COP/PEN/MXN/CLP, referencia de mercado)
+// y del valor del dólar frente a esa moneda (open.er-api.com, gratis y sin clave).
+let fxUSD = null;   // unidades de cada moneda por 1 USD
+
+async function cargarFxUSD() {
+  const fuentes = [
+    "https://open.er-api.com/v6/latest/USD",
+    "https://api.exchangerate-api.com/v4/latest/USD"
+  ];
+  for (const url of fuentes) {
+    try {
+      const r = await fetch(url);
+      const j = await r.json();
+      const rates = j.rates;
+      if (rates && rates.COP) { fxUSD = rates; break; }
+    } catch(e) { console.warn("FX USD no disponible en", url); }
+  }
+  onRouteChange();
+}
+
+// Devuelve cuántos bolívares equivalen a 1 USD (o null si no se puede calcular)
+function vesPorUSD() {
+  if (!apiRates || !fxUSD || !apiRates.VES) return null;
+  for (const m of ["COP","PEN","MXN","CLP"]) {
+    const r = apiRates.VES[m];
+    const porVes = r && (r.oficial || r.preferencial);   // unidades de m por 1 VES
+    if (porVes && fxUSD[m]) {
+      const usdPorVes = porVes / fxUSD[m];
+      if (usdPorVes > 0) return 1 / usdPorVes;
+    }
+  }
+  return null;
+}
+
+function actualizarUSD(destino, montoDestino) {
+  const box = document.getElementById("usdLine");
+  box.classList.remove("show");
+  if (destino !== "VES") return;                 // solo cuando la familia recibe en Venezuela
+  const v = vesPorUSD();
+  if (!v) return;
+  const usd = montoDestino / v;
+  document.getElementById("usdAmount").textContent =
+    usd.toLocaleString("es-CO", {minimumFractionDigits:2, maximumFractionDigits:2});
+  document.getElementById("usdRef").textContent =
+    "Referencia: 1 US$ ≈ " + v.toLocaleString("es-CO", {minimumFractionDigits:2, maximumFractionDigits:2}) +
+    " VES · valor estimado, se confirma por WhatsApp";
+  box.classList.add("show");
+}
+
+// ====================== APP INSTALABLE (PWA) ======================
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(e => console.warn("SW:", e)));
+}
+
+let deferredInstall = null;
+const installBtn = document.getElementById("installBtn");
+const iosTip = document.getElementById("iosTip");
+const yaInstalada = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+const esIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  deferredInstall = e;
+  if (!yaInstalada) installBtn.classList.add("show");
+});
+window.addEventListener("appinstalled", () => { installBtn.classList.remove("show"); deferredInstall = null; });
+if (esIOS && !yaInstalada) installBtn.classList.add("show");   // iOS no dispara el evento: mostramos instrucciones
+
+installBtn.addEventListener("click", async () => {
+  if (deferredInstall) {
+    deferredInstall.prompt();
+    await deferredInstall.userChoice;
+    deferredInstall = null;
+    installBtn.classList.remove("show");
+  } else if (esIOS) {
+    iosTip.classList.add("show");
+  }
+});
+document.getElementById("iosTipClose").addEventListener("click", () => iosTip.classList.remove("show"));
+
 // ====================== INIT ======================
 cargarTasas();
+cargarFxUSD();
 cargarReseñas();
 setInterval(cargarTasas, 15 * 60 * 1000); // Auto-refresh cada 15 min
 </script>
