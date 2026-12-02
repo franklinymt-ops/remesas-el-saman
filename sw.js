@@ -1,8 +1,8 @@
 // Service worker — Remesas El Samán
 // Guarda la "cáscara" de la página para abrir rápido/offline.
 // Las tasas (Apps Script y tipos de cambio) NUNCA se guardan: siempre van a la red.
-const CACHE = "elsaman-v1";
-const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
+const CACHE = "elsaman-v2";
+const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./logo-192.webp", "./logo-512.webp"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
